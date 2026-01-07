@@ -1,0 +1,48 @@
+.button {
+    border-radius: var(--border-radius);
+    border: 1px solid transparent;
+    padding: 0.7rem 1.2rem;
+    font-size: 1rem;
+    font-weight: 500;
+    background-color: var(--primary-inverted-contrast);
+    cursor: pointer;
+    transition: border-color 0.25s;
+
+    &:hover {
+        border-color: var(--primary-active-color);
+    }
+
+    &:is(:active, :focus, :focus-visible) {
+        border-color: var(--primary-active-color);
+        outline: 4px auto -webkit-focus-ring-color;
+    }
+
+    &:has(svg) {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+
+        svg {
+            transition: transform 0.2s ease;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &:hover .icon-arrow-right {
+            transform: translateX(2px);
+        }
+
+        &:hover .icon-arrow-left {
+            transform: translateX(-2px);
+        }
+    }
+
+    &[aria-disabled="true"] {
+        cursor: not-allowed;
+        opacity: 0.65;
+
+        &:hover {
+            border-color: transparent;
+        }
+    }
+}

@@ -1,0 +1,29 @@
+@layer components {
+    @scope (.pagination) {
+        :scope {
+            display: flex;
+            justify-content: flex-end;
+            padding: 2rem 2rem 3.625rem;
+
+            max-width: var(--page-container);
+            margin-inline: auto;
+        }
+
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+
+            #page-select {
+                margin-right: 5px;
+            }
+
+            .buttons {
+                display: flex;
+                gap: 10px;
+            }
+        }
+    }
+}

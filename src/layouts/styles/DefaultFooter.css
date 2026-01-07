@@ -1,0 +1,9 @@
+@layer layout {
+    @scope (.layout-footer.default) {
+        :scope {
+            max-width: var(--page-container);
+            margin-inline: auto;
+            padding: 2rem;
+        }
+    }
+}

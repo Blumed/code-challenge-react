@@ -1,0 +1,87 @@
+@layer layout {
+    @scope (.layout-header.default) {
+        :scope {
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            max-width: var(--page-container);
+            margin-inline: auto;
+
+            &:has(.button-back) {
+                justify-content: stretch;
+            }
+
+            @media (max-width: 768px) {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .site-logo {
+            font-size: 2rem;
+            font-weight: 900;
+
+            .logo-treatment {
+                letter-spacing: -4px;
+                margin-right: 3px;
+                margin-left: -1px;
+            }
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+
+            &:has(.button-back) {
+                display: grid;
+                grid-template-columns: 1fr auto 1fr;
+
+                .button-back {
+                    grid-column: 1;
+                    justify-self: start;
+                }
+
+                .site-logo {
+                    grid-column: 2;
+                }
+
+                @media (max-width: 768px) {
+                    grid-template-columns: auto 1fr;
+
+                    .site-logo {
+                        grid-column: 2;
+                        justify-self: end;
+                    }
+                }
+            }
+        }
+    }
+
+    #skip-to-content {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        z-index: 4;
+        display: inline-block;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        padding: 15px 20px;
+        border: 2px solid currentColor;
+        border-radius: var(--border-radius);
+        background-color: var(--primary-inverted-contrast);
+        color: var(--secondary-color);
+        width: fit-content;
+        line-height: 1;
+        transition: all 0.3s ease;
+
+        &:focus {
+            left: 94px;
+            top: 18px;
+        }
+    }
+}

@@ -1,0 +1,84 @@
+@layer page {
+    @scope (.page-index) {
+        .page-headline {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: 0;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+
+            &::before,
+            &::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                z-index: 0;
+            }
+
+            &::before {
+                left: 50%;
+                right: 0;
+                background-color: var(--primary-contrast);
+            }
+
+            &::after {
+                left: 0;
+                right: 50%;
+                background: repeating-linear-gradient(
+                    -45deg,
+                    var(--primary-contrast),
+                    var(--primary-contrast) 14px,
+                    var(--secondary-color) 14px,
+                    var(--secondary-color) 70px
+                );
+
+                @media (prefers-color-scheme: dark) {
+                    background: repeating-linear-gradient(
+                        -45deg,
+                        var(--primary-contrast),
+                        var(--primary-contrast) 14px,
+                        var(--dark-mode-background) 14px,
+                        var(--dark-mode-background) 70px
+                    );
+                }
+
+                @media (max-width: 1200px) {
+                    right: 75%;
+                }
+
+                @media (max-width: 830px) {
+                    right: 100%;
+                }
+            }
+
+            @media (max-width: 1200px) {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .page-headline-container {
+            grid-column: 1;
+            max-width: 600px;
+            padding: 3rem;
+            margin-left: 11%;
+            position: relative;
+            left: 100%;
+            z-index: 1;
+
+            @media (max-width: 1200px) {
+                margin-left: 0;
+                left: 26%;
+            }
+
+            @media screen and (max-width: 768px) {
+                left: 0;
+
+                h1 {
+                    margin-top: 0;
+                }
+            }
+        }
+    }
+}

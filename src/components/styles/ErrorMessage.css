@@ -1,0 +1,20 @@
+@layer components {
+    @scope (.message) {
+        :scope {
+            width: min(600px, 90%);
+            padding: 4rem;
+            border-radius: var(--border-radius);
+            margin: 100px auto;
+            background-color: var(--primary-color);
+            font-size: 1.3rem;
+            text-align: center;
+        }
+
+        .icon-heart-broken {
+            height: 100%;
+            width: 30%;
+            margin-inline: auto;
+            display: block;
+        }
+    }
+}

@@ -1,0 +1,98 @@
+@layer page {
+    @scope (.page-artwork-details) {
+        :scope {
+            --max-height: 900px;
+            --max-width: 843px;
+        }
+
+        .page-headline {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-areas: "image" "details";
+            grid-gap: 2rem;
+            max-width: 1540px;
+            margin-inline: auto;
+            position: relative;
+            padding-inline: 2rem;
+            background: none;
+            color: var(--secondary-color);
+
+            @media (max-width: 1400px) {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "image"
+                    "details";
+                grid-gap: 0;
+            }
+        }
+
+        .art-details {
+            grid-area: details;
+            grid-template-rows: 1fr 1fr;
+            grid-column: 8 / -1;
+            grid-row: 1;
+            z-index: 1;
+            width: min(770px, 90%);
+            padding-top: 20%;
+
+            @media (max-width: 1400px) {
+                grid-row: 2;
+                justify-self: flex-end;
+                max-width: var(--max-width);
+                width: 100%;
+                padding-top: 3rem;
+            }
+        }
+
+        .art-details-wrapper {
+            display: flex;
+            flex-direction: column;
+            background-color: var(--primary-contrast);
+            padding: 20px;
+            border-radius: var(--border-radius);
+
+            a {
+                color: var(--primary-inverted-contrast);
+
+                &:hover {
+                    color: #333;
+                }
+            }
+        }
+
+        .artwork {
+            grid-area: image;
+            grid-row: 1;
+            grid-column: 1 / span 8;
+            max-width: var(--max-width);
+            max-height: var(--max-height);
+            overflow: hidden;
+
+            img {
+                width: 100%;
+                height: 100%;
+                max-height: var(--max-height);
+                object-fit: cover;
+                border-radius: var(--border-radius);
+            }
+        }
+
+        .classifications {
+            display: flex;
+            flex-direction: column;
+            margin-left: auto;
+
+            h2 {
+                margin-bottom: 0;
+            }
+
+            ul {
+                padding-left: 1.5rem;
+            }
+
+            .button {
+                width: fit-content;
+            }
+        }
+    }
+}
